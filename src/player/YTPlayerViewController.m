@@ -8325,6 +8325,15 @@ static CGFloat YTCardDistance(UIView *card, CGRect visible) {
 - (void)fullscreenTapped {
     _fullscreenMode = !_fullscreenMode;
 
+    // Use pure black letterboxing in fullscreen, preserving the
+    // original player background in windowed mode.
+    UIColor *stageBackground = _fullscreenMode
+        ? [UIColor blackColor]
+        : YTColor(0x0F0F0F);
+
+    [_stage setBackgroundColor:stageBackground];
+    [_videoHost setBackgroundColor:stageBackground];
+
     if (_fullscreenMode) {
         [self releaseColumnImages];
     } else {
