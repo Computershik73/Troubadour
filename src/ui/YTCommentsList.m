@@ -748,6 +748,8 @@ static const CGFloat YTComposerModeBar = 26;
      */
     [_pill setBackgroundColor:[YTTheme surface]];
 
+    [_input setKeyboardAppearance:[YTTheme isDark] ? UIKeyboardAppearanceDark
+                                                  : UIKeyboardAppearanceDefault];
     [_input setTextColor:[YTTheme primaryText]];
     [_input setPlaceholder:YTLoc(@"Добавьте комментарий")];
 

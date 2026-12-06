@@ -104,6 +104,8 @@
      * и выглядеть оно должно как поле, а не как подпись.
      */
     _name = [[UITextField alloc] initWithFrame:CGRectZero];
+    [_name setKeyboardAppearance:[YTTheme isDark] ? UIKeyboardAppearanceDark
+                                                 : UIKeyboardAppearanceDefault];
 
     [_name setFont:YTFontRegular(16)];
     [_name setTextColor:[YTTheme primaryText]];
