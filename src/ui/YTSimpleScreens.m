@@ -416,6 +416,8 @@ static const NSUInteger YTSearchHistoryLimit = 200;
 - (void)paintField {
     [_field setTextColor:[YTTheme primaryText]];
     [_field setBackgroundColor:[YTTheme divider]];
+    [_field setKeyboardAppearance:[YTTheme isDark] ? UIKeyboardAppearanceDark
+                                                  : UIKeyboardAppearanceDefault];
 
     NSString *hint = YTLoc(@"Поиск");
 
